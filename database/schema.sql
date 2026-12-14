@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS students (
+    id     INTEGER PRIMARY KEY AUTOINCREMENT,
+    name   TEXT    NOT NULL,
+    course TEXT    NOT NULL,
+    marks  INTEGER NOT NULL CHECK (marks BETWEEN 0 AND 100)
+);

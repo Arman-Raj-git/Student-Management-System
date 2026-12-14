@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="logo">🎓</span> Student<b>Hub</b></h1>
+    <p>Track students, marks and performance in one place</p>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="stat violet"><span>Total students</span><strong id="total">0</strong></div>
+      <div class="stat blue"><span>Average marks</span><strong id="average">0</strong></div>
+      <div class="stat green"><span>Pass rate</span><strong id="passRate">0%</strong></div>
+      <div class="stat orange"><span>Top scorer</span><strong id="topper">-</strong></div>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2 id="formTitle">New student</h2>
+        <form id="form">
+          <label>Name <input id="name" name="name" placeholder="e.g. Priya Sharma" required></label>
+          <label>Course <input id="course" name="course" placeholder="e.g. CSE" required></label>
+          <label>Marks <input id="marks" name="marks" type="number" min="0" max="100" placeholder="0 to 100" required></label>
+          <button id="save">Add student</button>
+          <button type="button" id="cancel" class="ghost" hidden>Cancel</button>
+        </form>
+        <p id="message" role="alert"></p>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <h2>Students</h2>
+          <input id="search" placeholder="🔍 Search name or course">
+          <select id="sort" aria-label="Sort by">
+            <option value="newest">Newest first</option>
+            <option value="marks">Highest marks</option>
+            <option value="name">Name A-Z</option>
+          </select>
+        </div>
+        <div id="rows"></div>
+      </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
